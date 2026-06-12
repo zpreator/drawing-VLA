@@ -1,9 +1,0 @@
-torch>=2.1.0
-torchvision>=0.16.0
-open-clip-torch>=2.24.0
-numpy>=1.24.0
-Pillow>=10.0.0
-pyyaml>=6.0
-tqdm>=4.65.0
-matplotlib>=3.7.0
-h5py>=3.9.0

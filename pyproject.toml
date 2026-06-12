@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "drawing-vla"
+version = "0.1.0"
+description = "Vision-Language-Action model for pen-drawing robot control"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.1.0",
+    "torchvision>=0.16.0",
+    "open-clip-torch>=2.24.0",
+    "numpy>=1.24.0",
+    "Pillow>=10.0.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.65.0",
+    "matplotlib>=3.7.0",
+    "h5py>=3.9.0",
+]
+
+[tool.hatch.build.targets.wheel]
+# Expose the four sub-packages directly (no top-level drawing_vla wrapper yet)
+packages = [
+    "src/simulator",
+    "src/data",
+    "src/model",
+    "src/training",
+]
+
+[tool.uv.sources]
+# Pull PyTorch CUDA 12.1 builds for the RTX 3070
+torch = [
+    { index = "pytorch-cu121" },
+]
+torchvision = [
+    { index = "pytorch-cu121" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true

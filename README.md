@@ -28,15 +28,38 @@ drawing-VLA/
 │   │   └── vla.py            # DrawingVLA (full model)
 │   └── training/
 │       └── train.py          # training loop + TrainingConfig
-└── requirements.txt
+├── pyproject.toml            # project metadata and dependencies
+└── uv.lock                   # locked dependency versions
 ```
+
+## Setup
+
+Requires [uv](https://docs.astral.sh/uv/). Install it if you don't have it:
+
+```bash
+pip install uv
+```
+
+Then clone and sync:
+
+```bash
+git clone https://github.com/zpreator/drawing-VLA
+cd drawing-VLA
+uv sync
+```
+
+This creates a `.venv`, installs all dependencies (including CUDA-enabled PyTorch), and installs the project packages as editable.
 
 ## Quick start
 
 ```bash
-pip install -r requirements.txt
-cd src
-python -m training.train      # generates data and trains from scratch
+# Run training (generates procedural data then trains)
+uv run python src/training/train.py
+
+# Or activate the venv and use python directly
+.venv\Scripts\activate        # Windows
+source .venv/bin/activate     # Linux / macOS
+python src/training/train.py
 ```
 
 ## Design highlights
