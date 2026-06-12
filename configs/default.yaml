@@ -1,0 +1,52 @@
+# Drawing-VLA default configuration
+
+canvas:
+  size: 128          # pixels per side (also the number of x/y bins)
+  channels: 3
+
+actions:
+  x_bins: 128
+  y_bins: 128
+  pen_up_token: 256
+  pen_down_token: 257
+  stop_token: 258
+  vocab_size: 259
+  max_steps: 100     # max actions per episode (training convenience, not a VLA limit)
+
+model:
+  clip_model: "ViT-B-32"
+  clip_pretrained: "openai"
+  text_dim: 512
+  canvas_encoder:
+    type: "cnn"      # options: "cnn" | "vit" (vit not yet implemented)
+    output_dim: 256
+  policy:
+    embed_dim: 256
+    num_layers: 4
+    num_heads: 8
+    dropout: 0.1
+    max_seq_len: 300  # max action token sequence length (100 steps * 3 tokens + slack)
+
+data:
+  shapes:
+    - "square"
+    - "circle"
+  episodes_per_shape: 5000
+  val_fraction: 0.1
+  output_dir: "data/"
+  circle_segments: 32
+  square_min_side: 20
+  square_max_side: 80
+  circle_min_radius: 10
+  circle_max_radius: 40
+  seed: 42
+
+training:
+  batch_size: 32
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  epochs: 50
+  warmup_steps: 500
+  grad_clip: 1.0
+  checkpoint_dir: "checkpoints/"
+  log_interval: 100
