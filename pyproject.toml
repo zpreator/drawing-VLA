@@ -17,6 +17,10 @@ dependencies = [
     "tqdm>=4.65.0",
     "matplotlib>=3.7.0",
     "h5py>=3.9.0",
+    "pyserial>=3.5",
+    "transformers>=4.45.0",
+    "diffusers>=0.30.0",
+    "accelerate>=0.30.0",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -26,15 +30,17 @@ packages = [
     "src/data",
     "src/model",
     "src/training",
+    "src/hardware",
 ]
 
 [tool.uv.sources]
-# Pull PyTorch CUDA 12.1 builds for the RTX 3070
+# Windows: pull CUDA 12.1 builds for the RTX 3070
+# macOS: fall back to PyPI (CPU/MPS builds)
 torch = [
-    { index = "pytorch-cu121" },
+    { index = "pytorch-cu121", marker = "sys_platform == 'win32'" },
 ]
 torchvision = [
-    { index = "pytorch-cu121" },
+    { index = "pytorch-cu121", marker = "sys_platform == 'win32'" },
 ]
 
 [[tool.uv.index]]

@@ -1,11 +1,5 @@
-from model.clip_encoder import CLIPTextEncoder
-from model.image_encoder import CanvasCNNEncoder
-from model.policy import ActionTransformerDecoder
-from model.vla import DrawingVLA
+from .paligemma_encoder import PaliGemmaEncoder
+from .diffusion_head import DiffusionActionHead
+from .pi_zero_vla import PiZeroVLA
 
-__all__ = [
-    "CLIPTextEncoder",
-    "CanvasCNNEncoder",
-    "ActionTransformerDecoder",
-    "DrawingVLA",
-]
+__all__ = ["PaliGemmaEncoder", "DiffusionActionHead", "PiZeroVLA"]
